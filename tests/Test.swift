@@ -10,5 +10,8 @@ struct TestRunner {
         let signalcase_3 = Signal(demand: 79, capacity: 85, latency: 16, risk: 19, weight: 10)
         precondition(Policy.score(signalcase_3) == 106)
         precondition(Policy.classify(signalcase_3) == "review")
+        let domainReview = DomainReview(signal: 62, slack: 40, drag: 9, confidence: 63)
+        precondition(DomainReviewLens.score(domainReview) == 200)
+        precondition(DomainReviewLens.lane(domainReview) == "ship")
     }
 }
